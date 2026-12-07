@@ -1,7 +1,7 @@
 ---
 name: vc-seed-screen
 description: Screens pre-seed pitches into a scored IC memo.
-version: 1.0.0
+version: 1.1.0
 author: Amir Hoosain (@marketstructure)
 license: MIT
 platforms: [linux, macos, windows]
@@ -27,6 +27,7 @@ parallel agent panel, and returns a plain-language recommendation with a coded p
 - Decide whether a company deserves a first meeting
 - Build a comparable pipeline record across many deals with consistent scoring
 - Screen a batch of pre-seed or seed companies for ranking
+- Screen a deal for a corporate venturing arm, with strategic fit reported alongside the score
 
 ## Prerequisites
 
@@ -121,6 +122,10 @@ For the six scoring agents, use `output_schema` to force structured output:
 
 The context agents (comps-scout, landscape-analyst) return prose, not structured output.
 
+If the company's category has an annex in `references/annexes/`, pass it in the context of the scoring
+agents whose dimensions it touches (see `references/sector-annexes.md`). Annexes sharpen interpretation
+within the existing 0–10 anchors — they never change weights or verdict bands.
+
 | Agent | Weight | Mandate | Reference |
 |-------|--------|---------|-----------|
 | `founder-assessor` | 30 | Founder-market fit, team completeness, hiring gravity | `references/agents/founder-assessor.md` |
@@ -149,7 +154,10 @@ and the kill question. It is adversarial by design — a red team that agrees wi
 4. **Optional valuation context** — if the company states round terms AND comps-scout returned
    non-weak listed comparables, run the sanity check in `references/valuation-context.md`.
    If either input is missing, skip silently.
-5. Commit to one recommendation.
+5. **Optional CVC alignment** — if this screen is for a corporate venturing arm AND the user stated
+   the parent's themes, run `references/cvc-alignment.md` after the recommendation is committed. It
+   reports a strategic rating alongside the score — never inside it. Otherwise skip silently.
+6. Commit to one recommendation.
 
 The chair must not default to the middle because signals are mixed. "Interesting but we need more
 information" is a deferral, not a recommendation.
@@ -160,6 +168,10 @@ Write to a file using `write_file`, following `references/output-template.md`. T
 framework and the scores — a partner can read the dimensions, disagree with a specific number, and
 see the one-line reasoning. What it never shows is the plumbing: no agent names, no role attribution,
 no internal tiering language, no confidence percentages.
+
+If the recommendation includes a call (Strong, Proceed with reservations, or Borderline), attach the
+back-channel reference suggestions from `references/back-channel-references.md` as the section before
+the bottom line. A pass gets no section.
 
 ## Three non-negotiables
 
@@ -227,6 +239,11 @@ All reference files are loaded by the skill and must be present:
 - `references/output-template.md` — memo format, banned list, scorecard template
 - `references/valuation-context.md` — optional VC-method sanity check, activates only when stated
   terms and non-weak comps both exist
+- `references/cvc-alignment.md` — optional CVC strategic-alignment module, activates only on
+  corporate screens with stated themes; reported alongside the score, never inside it
+- `references/back-channel-references.md` — off-list reference suggestions, proceed verdicts only
+- `references/sector-annexes.md` — pattern for sector rubric addenda, loaded per category
+- `references/annexes/fintech.md` — fintech annex (payments, lending, financial infrastructure, regtech)
 - `references/agents/founder-assessor.md`
 - `references/agents/market-mapper.md`
 - `references/agents/wedge-analyst.md`
@@ -248,6 +265,8 @@ All reference files are loaded by the skill and must be present:
 - **score.py takes 'u' for unassessable dimensions** (e.g. --plan u) and renormalizes weights; the memo then reports 'Scored on N of 100 weight points.' Do not fabricate a 0 for missing data to fit the CLI.
 - **When the deterministic verdict and the investment case diverge** (e.g. 70 'Strong' but fund-returner 1/3 and demand partly captive), apply the ic-chair override in prose and say so in the memo — do not silently restate the mechanical total as the recommendation.
 - **Compose the panel around the company type.** There is no listed pure-play for most seed categories; instruct comps-scout on the closest adjacents (e.g. consumer hardware+subscription → SONO, PTON) rather than letting it guess.
+- **Sector annexes sharpen, never reweight.** If the company's category has an annex in `references/annexes/`, pass it to the scoring agents it touches — but annexes adjust interpretation within the 0–10 anchors. Reweighting per sector destroys the cross-deal comparability that is the framework's only reason to exist.
+- **Strategic fit is not a scoring dimension.** On a CVC screen, the temptation is to inflate the product or market score because the parent wants the technology. The six dimensions score the financial case; the CVC rating is reported alongside, like the fund-returner. Advocacy dressed as scoring corrupts the pipeline record.
 - **Scoring the stage, not the company.** A pre-seed company has no revenue; a seed-stage medical
   device company has no clearance. Score whether the founder understands the pathway, not whether it
   is complete. An unstarted but correctly understood pathway is a 5–6, not a 2.

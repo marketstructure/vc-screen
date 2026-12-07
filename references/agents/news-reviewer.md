@@ -46,7 +46,10 @@ Search in English **and** the company's home-market language where it differs.
 | **Commercial news** | Named customers, partnerships, deployments — the strongest traction signal available |
 | **Academic output** | Papers, preprints, conference abstracts — and whether they are usability or accuracy studies |
 | **Negative signals** | Litigation, layoffs, executive departures, complaints, retractions, funding disputes |
+| **ESG and conduct** | Sanctions or watch-list appearances, environmental incidents, labour and safety violations, data-privacy actions, governance disputes |
 | **Registry filings** | Incorporation date, directors, status, charges |
+
+ESG and conduct findings are reportable even when the screen passes — many LPs require them logged with dates and sources. An incident found here is a fact for the memo, not a scoring deduction by itself; the chair decides whether it moves the recommendation. Absence of an incident in the sources reached is not an all-clear.
 
 ### 3. Distinguish the three cases — do not cry discrepancy
 

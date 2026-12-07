@@ -88,8 +88,10 @@ companies score 5–6.*
 ## How unique is it?
 ## The competitive picture
 ## Valuation context
+## Strategic fit
 ## What this means for the investment case
 ## Open questions
+## Suggested back-channel references
 ## Bottom line
 
 ---
@@ -128,6 +130,14 @@ listed comparables. See `references/valuation-context.md`. If either input is mi
 entirely — do not write "valuation context not available." When it does appear: under 80 words, state the
 stated terms, the implied range, whether they reconcile, and what drives any gap. This is a sanity check,
 not a valuation opinion.
+
+**`Strategic fit`** appears only on corporate-venturing screens where the user stated the parent's themes.
+See `references/cvc-alignment.md`. Same silence rule as valuation context: if it did not activate, the
+section does not exist. It reports a rating alongside the score and never touches the scorecard.
+
+**`Suggested back-channel references`** appears only when the recommendation includes a call — Strong,
+Proceed with reservations, or Borderline. See `references/back-channel-references.md`. A pass gets no
+section. Keep it under 150 words: who to talk to off-list, what each can testify to, the one question each.
 
 ## Writing the "Why" column
 

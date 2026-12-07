@@ -72,6 +72,13 @@ python3 scripts/score.py --team 7 --market 6 --product 5 --demand 4 --path 6 --p
 
 When the company states round terms AND listed comparables are available, the skill can run a VC-method sanity check (borrowed from the CFA curriculum). This is conditional — silent when the data isn't there. See `references/valuation-context.md`.
 
+### Optional modules
+
+- **CVC strategic alignment** — on corporate-venturing screens where the parent's themes are stated, reports a strategic-fit rating (Core fit / Adjacent / Financial only / Conflicted) alongside the score, never inside it. See `references/cvc-alignment.md`.
+- **Back-channel references** — when the recommendation includes a call, suggests 3–5 off-list reference personas from the founder's public career history, each paired with one question aimed at a load-bearing unverified claim. Passes get nothing. See `references/back-channel-references.md`.
+- **Sector annexes** — category-specific rubric addenda that sharpen the 0–10 anchors without changing weights or verdict bands. Ships with a fintech annex; `references/sector-annexes.md` explains the pattern for adding more.
+- **ESG and conduct screening** — the news review also scans for sanctions, environmental incidents, labour violations, data-privacy actions, and governance disputes, logged with dates and sources for LP reporting.
+
 ## Repository structure
 
 ```
@@ -89,6 +96,11 @@ startup-triage/
 │   ├── input-handling.md             # Evidence grading rules
 │   ├── output-template.md            # Memo format and writing rules
 │   ├── valuation-context.md          # Optional VC-method sanity check
+│   ├── cvc-alignment.md             # Optional CVC strategic-fit module
+│   ├── back-channel-references.md   # Optional off-list reference playbook
+│   ├── sector-annexes.md            # Pattern for sector rubric addenda
+│   ├── annexes/
+│   │   └── fintech.md                # Fintech rubric annex
 │   └── agents/
 │       ├── founder-assessor.md
 │       ├── market-mapper.md
