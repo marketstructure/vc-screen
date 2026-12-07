@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the vc-seed-screen scoring engine.
+"""Tests for the vc-screen scoring engine.
 
 Stdlib + pytest only, no live network. Run:
     python3 tests/test_score_skill.py -q

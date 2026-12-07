@@ -1,4 +1,4 @@
-# vc-seed-screen
+# VC Screen
 
 A Hermes Agent skill for first-pass triage of pre-seed and seed startup pitches. It accepts whatever evidence exists — pitch deck, data room, company website URL, or a written description — and produces a scored investment screening memo with a plain-language recommendation.
 
@@ -7,19 +7,19 @@ A Hermes Agent skill for first-pass triage of pre-seed and seed startup pitches.
 ## Install
 
 ```bash
-hermes skills install marketstructure/startup-triage/vc-seed-screen
+hermes skills install marketstructure/vc-screen/vc-screen
 ```
 
 Or install directly from this repo's SKILL.md:
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/marketstructure/startup-triage/main/SKILL.md
+hermes skills install https://raw.githubusercontent.com/marketstructure/vc-screen/main/SKILL.md
 ```
 
 Or from a local clone:
 
 ```bash
-hermes skills install /path/to/startup-triage
+hermes skills install /path/to/vc-screen
 ```
 
 ## Prerequisites
@@ -82,7 +82,7 @@ When the company states round terms AND listed comparables are available, the sk
 ## Repository structure
 
 ```
-startup-triage/
+vc-screen/
 ├── SKILL.md                          # Main skill instructions
 ├── LICENSE                           # MIT
 ├── README.md

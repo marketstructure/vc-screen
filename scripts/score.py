@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scoring engine for vc-seed-screen.
+"""Scoring engine for vc-screen.
 
 Six dimensions, each 0-10, weighted to 100. Unknown dimensions are excluded
 and the remaining weights renormalized.

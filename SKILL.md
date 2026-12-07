@@ -1,7 +1,7 @@
 ---
-name: vc-seed-screen
+name: vc-screen
 description: Screens pre-seed pitches into a scored IC memo.
-version: 1.1.0
+version: 1.2.0
 author: Amir Hoosain (@marketstructure)
 license: MIT
 platforms: [linux, macos, windows]
@@ -14,7 +14,7 @@ metadata:
     requires_tools: [web_search, web_extract]
 ---
 
-# VC Seed Screen Skill
+# VC Screen Skill
 
 Triage, not diligence. The question is never "should we invest?" — it is "does this earn a first
 meeting, and if not, why not?" Accepts whatever evidence exists — pitch deck, data room, company
@@ -261,7 +261,7 @@ All reference files are loaded by the skill and must be present:
 - **Subagent provider blocks (HTTP 451) on final synthesis.** A context agent (comps-scout, landscape-analyst) can complete all research and still fail when the LLM provider rejects the write-up. Do not re-dispatch on a 451 — it often recurs. Read the failed task's live transcript (path is in the dispatch result); the searches and tool results are intact there, and the orchestrator can synthesize the agent's findings itself.
 - **Fetch site text with curl when `web_extract` reports it is search-only.** Some configured backends cannot extract URLs; `curl -sL -A "Mozilla/5.0" <url>` piped through a python strip-tags one-liner gets the body text and meta descriptions directly and is the reliable fallback for company sites.
 - **Disambiguate same-name companies before scoring.** Chinese company names transliterate into identical pinyin/English forms, and search results will mix unrelated funded companies into the evidence. Anchor every screen on the legal entity from the site footer/ICP filing, search the exact Chinese characters, and list excluded namesakes in the evidence pack so agents do not credit another company's funding or traction.
-- **Build an evidence pack file per screen.** Write sourced facts + rubric anchors to one plain-text file (e.g. scratch/vc-seed-screen-<company>/evidence_pack.txt) and pass its path in every agent's context instead of pasting facts into each goal — one write, all agents read the same pack.
+- **Build an evidence pack file per screen.** Write sourced facts + rubric anchors to one plain-text file (e.g. scratch/vc-screen-<company>/evidence_pack.txt) and pass its path in every agent's context instead of pasting facts into each goal — one write, all agents read the same pack.
 - **score.py takes 'u' for unassessable dimensions** (e.g. --plan u) and renormalizes weights; the memo then reports 'Scored on N of 100 weight points.' Do not fabricate a 0 for missing data to fit the CLI.
 - **When the deterministic verdict and the investment case diverge** (e.g. 70 'Strong' but fund-returner 1/3 and demand partly captive), apply the ic-chair override in prose and say so in the memo — do not silently restate the mechanical total as the recommendation.
 - **Compose the panel around the company type.** There is no listed pure-play for most seed categories; instruct comps-scout on the closest adjacents (e.g. consumer hardware+subscription → SONO, PTON) rather than letting it guess.
@@ -282,7 +282,7 @@ All reference files are loaded by the skill and must be present:
 - **Assign the fund-returner rating before running score.py.** The chair derives it from the
   market/product/demand evidence (capped vertical ~1, real venture path ~2-3); `--tail` is a required
   argument, so it cannot be left to the tool.
-- **Deliverables and copy-paste variants.** Save memos under `vc-seed-screens/` in the current
+- **Deliverables and copy-paste variants.** Save memos under `vc-screens/` in the current
   working directory (create it if it does not exist), or wherever the user already keeps deal files
   if they have a preferred location. When the user wants to paste into LinkedIn,
   also produce a plain-text variant — no markdown syntax: scorecard as "Dimension (weight): score"

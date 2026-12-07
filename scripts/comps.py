@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comparable-company data puller for vc-seed-screen.
+"""Comparable-company data puller for vc-screen.
 
 Pulls revenue, growth, margin, and valuation multiples for listed companies
 using yfinance (US/global) or akshare (China A-shares / HK).
