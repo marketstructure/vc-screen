@@ -263,8 +263,9 @@ All reference files are loaded by the skill and must be present:
 - **Assign the fund-returner rating before running score.py.** The chair derives it from the
   market/product/demand evidence (capped vertical ~1, real venture path ~2-3); `--tail` is a required
   argument, so it cannot be left to the tool.
-- **Deliverables and copy-paste variants.** Save memos under
-  /Users/Shared/Hermes Shared/Projects/VC Seed Screens/. When the user wants to paste into LinkedIn,
+- **Deliverables and copy-paste variants.** Save memos under `vc-seed-screens/` in the current
+  working directory (create it if it does not exist), or wherever the user already keeps deal files
+  if they have a preferred location. When the user wants to paste into LinkedIn,
   also produce a plain-text variant — no markdown syntax: scorecard as "Dimension (weight): score"
   lines with a prose Why under each, ALL-CAPS headers, currency as "EUR/USD" words — because
   markdown asterisks and pipes render as literal characters there.
@@ -273,7 +274,7 @@ All reference files are loaded by the skill and must be present:
 
 1. Run `python3 scripts/score.py --team 7 --market 6 --product 5 --demand 4 --path 6 --plan 5 --tail 2`
    and confirm it produces a scorecard with a verdict.
-2. Run `python3 tests/test_score_skill.py -q` to verify the scoring engine.
+2. Run `python3 -m pytest tests/test_score_skill.py -q` to verify the scoring engine.
 3. Confirm all files listed in the Reference files section exist by reading them with `read_file`.
 4. If `akshare`/`yfinance` are installed, run `python3 scripts/comps.py --ticker MDB --source yfinance`
    and confirm it returns structured data.

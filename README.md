@@ -7,19 +7,19 @@ A Hermes Agent skill for first-pass triage of pre-seed and seed startup pitches.
 ## Install
 
 ```bash
-hermes skills install marketstructure/vc-seed-screen/vc-seed-screen
+hermes skills install marketstructure/startup-triage/vc-seed-screen
 ```
 
 Or install directly from this repo's SKILL.md:
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/marketstructure/vc-seed-screen/main/SKILL.md
+hermes skills install https://raw.githubusercontent.com/marketstructure/startup-triage/main/SKILL.md
 ```
 
 Or from a local clone:
 
 ```bash
-hermes skills install /path/to/vc-seed-screen
+hermes skills install /path/to/startup-triage
 ```
 
 ## Prerequisites
@@ -75,7 +75,7 @@ When the company states round terms AND listed comparables are available, the sk
 ## Repository structure
 
 ```
-vc-seed-screen/
+startup-triage/
 ├── SKILL.md                          # Main skill instructions
 ├── LICENSE                           # MIT
 ├── README.md
@@ -108,10 +108,10 @@ vc-seed-screen/
 ## Tests
 
 ```bash
-python3 tests/test_score_skill.py -q
+python3 -m pytest tests/test_score_skill.py -q
 ```
 
-Stdlib + pytest only, no live network.
+Stdlib + pytest only, no live network. (`pip install pytest` if needed.)
 
 ## License
 
